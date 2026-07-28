@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Set-Location 'g:\\\\PROJECT\\\\BE\\\\AIAssistant\\\\FrontEnd\\\\Flutter'; flutter analyze lib 2>&1 | Select-String -Pattern 'warning|unused' | ForEach-Object { $_.Line })"
+    ]
+  }
+}

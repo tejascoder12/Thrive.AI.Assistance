@@ -1,0 +1,98 @@
+### AI Assistant API — manual endpoint testing
+### Variables: edit @token after running ## Login below
+@base = http://localhost:5059
+@token =
+
+### AI provider status (anonymous)
+GET {{base}}/api/assistant/status
+
+### Register a new user
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "you@test.local",
+  "fullName": "Test User",
+  "password": "test1234"
+}
+
+### Login — copy "accessToken" from response into @token above
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "you@test.local",
+  "password": "test1234"
+}
+
+### Direct study session (no AI)
+POST {{base}}/api/study/session
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "subject": ".NET Core",
+  "topic": "EF Migrations",
+  "durationMinutes": 45,
+  "focusScore": 8
+}
+
+### --- AI ASSISTANT: natural language → DB ---
+
+### Log a run via NL
+POST {{base}}/api/assistant/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "I ran 5 km in 30 min, burned 380 calories"
+}
+
+### Log a study session via NL
+POST {{base}}/api/assistant/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "I studied OOPs for 90 minutes, focus 8"
+}
+
+### Log food via NL
+POST {{base}}/api/assistant/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "Had chicken biryani for lunch"
+}
+
+### Sleep via NL
+POST {{base}}/api/assistant/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "Slept from 11:30pm to 6:45am, woke up rested"
+}
+
+### Reminder via NL
+POST {{base}}/api/assistant/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "Remind me to drink water in 1 hour"
+}
+
+### Query (no save, just reply)
+POST {{base}}/api/assistant/chat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "message": "How am I doing this week?"
+}
+
+### Dashboard composite read
+GET {{base}}/api/dashboard
+Authorization: Bearer {{token}}

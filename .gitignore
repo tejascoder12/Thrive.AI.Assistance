@@ -1,0 +1,71 @@
+# ═══════════════════════════════════════════════════════════════
+#  🔐 SECRETS — never commit keys, passwords, certs, or keystores
+# ═══════════════════════════════════════════════════════════════
+# Backend config holds the Groq API key + Neon DB connection string.
+# Commit appsettings.example.json (placeholders) instead.
+**/appsettings.json
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+.env
+.env.*
+!.env.example
+
+# Firebase / FCM service account (private key)
+**/fcm-service-account.json
+**/firebase-adminsdk-*.json
+**/google-services.json
+**/GoogleService-Info.plist
+
+# Android app-signing secrets (release keystores + credentials)
+*.jks
+*.keystore
+**/key.properties
+**/keystore.properties
+*.pfx
+*.p12
+
+# ═══════════════════════════════════════════════════════════════
+#  🏗️  .NET build outputs
+# ═══════════════════════════════════════════════════════════════
+**/bin/
+**/obj/
+publish_output/
+*.user
+*.suo
+.vs/
+
+# ═══════════════════════════════════════════════════════════════
+#  📱 Flutter / Dart build outputs & local config
+# ═══════════════════════════════════════════════════════════════
+FrontEnd/Flutter/build/
+FrontEnd/Flutter/.dart_tool/
+FrontEnd/Flutter/.flutter-plugins
+FrontEnd/Flutter/.flutter-plugins-dependencies
+FrontEnd/Flutter/.gradle/
+**/.dart_tool/
+**/android/local.properties
+**/android/.gradle/
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/.pub-cache/
+**/.pub/
+
+# ═══════════════════════════════════════════════════════════════
+#  🧰 IDE / editor / OS noise
+# ═══════════════════════════════════════════════════════════════
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+*.log
+
+# ═══════════════════════════════════════════════════════════════
+#  ✅ Intentionally TRACKED (do NOT ignore)
+# ═══════════════════════════════════════════════════════════════
+# - releases/*.apk            (the shipped installable)
+# - assets/icon/thrive_icon.png (app icon source)
+# - **/appsettings.example.json (placeholder config template)
