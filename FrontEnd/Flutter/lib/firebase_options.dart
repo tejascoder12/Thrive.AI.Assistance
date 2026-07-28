@@ -7,7 +7,7 @@
 //   * Android API key -> restrict to Android apps with package + SHA-1
 //
 // Do NOT add the service-account JSON here. That belongs only on the backend
-// at AIAssistant.API/fcm-service-account.json.
+// at AIAssistant.API/service-account.json.
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, TargetPlatform;
@@ -29,18 +29,18 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyB7CFkC9IQPmFtPipT2q-vx178mBM_aep8',
-    appId: '1:656813489740:web:b39a9969382bcb3ffa3ee9',
-    messagingSenderId: '656813489740',
+    apiKey: 'put you api key',
+    appId: 'api id',
+    messagingSenderId: 'id',
     projectId: 'ai-assistant-ed44f',
     authDomain: 'ai-assistant-ed44f.firebaseapp.com',
-    storageBucket: 'ai-assistant-ed44f.firebasestorage.app',
+    storageBucket: '',
     measurementId: 'G-15WRNCT03N',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAvY3xJRQmA7RNVY04x2JHzKYt8Ivavllo',
-    appId: '1:656813489740:android:1a1bc6ddcc57782efa3ee9',
+    apiKey: 'api key',
+    appId: '',
     messagingSenderId: '656813489740',
     projectId: 'ai-assistant-ed44f',
     storageBucket: 'ai-assistant-ed44f.firebasestorage.app',
@@ -51,4 +51,4 @@ class DefaultFirebaseOptions {
 /// -> Web Push certificates). Passed to FirebaseMessaging.getToken(vapidKey:)
 /// on web only.
 const String kFcmVapidKey =
-    'BMLBTuTPsxNghiYF5fgrTcNpvFuZKaA_TaWwS2OM9J012toOsjKC--R4_bd42o_3YGNfcqfStFzxxVSkjHPJrHg';
+    '';
